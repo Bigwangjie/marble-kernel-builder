@@ -30,6 +30,29 @@
       "susfs_kernel_branch": "gki-android12-5.10",
       "status": "verified-on-device",
       "evidence": "adb shell uname -r => 5.10.269-gki-g658b84f13496; /proc/config.gz exported to reports/evidence/marble-12.4-stock-config.txt"
+    },
+    "LOS-23.2": {
+      "android": "16",
+      "rom_build": "lineage-23.2-20261006-marble",
+      "kernel_source_preset": "lineageos",
+      "kernel_repo": "LineageOS/android_kernel_xiaomi_sm8450",
+      "kernel_ref": "lineage-23.2",
+      "kernel_commit": "490755fcc6ccddb2fe73e66d3d76af0eda226372",
+      "kernel_version": "5.10.269",
+      "kernel_release_suffix": "-gki-g490755fcc6cc",
+      "recommended_toolchain": "llvm-22.1.8",
+      "defconfig_mode": "gki_fragments",
+      "base_defconfig": "gki_defconfig",
+      "config_fragments": [
+        "vendor/waipio_GKI.config",
+        "vendor/xiaomi_GKI.config",
+        "vendor/marble_GKI.config",
+        "vendor/debugfs.config"
+      ],
+      "droidspaces_profile": "gki-5.10",
+      "susfs_kernel_branch": "gki-android12-5.10",
+      "status": "planned",
+      "evidence": "uname -r on device 2026-12-15 => 5.10.269-gki-g490755fcc6cc (lineage-23.2 branch head 490755f, 2026-10-05)"
     }
   }
 }
