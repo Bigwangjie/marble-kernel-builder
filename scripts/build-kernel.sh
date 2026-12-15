@@ -157,6 +157,14 @@ case "${LTO}" in
     ;;
 esac
 
+# Pin the SCM suffix so source-local patches (Droidspaces kABI) do not add "-dirty"
+# to UTS_RELEASE (vermagic must stay 5.10.269-gki-g490755fcc6cc for vendor modules).
+if [[ "${KERNEL_SOURCE:-}" == "lineageos" && -n "${KERNEL_RELEASE_SUFFIX:-}" ]]; then
+  scm_suffix="${KERNEL_RELEASE_SUFFIX#-gki}"
+  printf '%s' "${scm_suffix}" > .scmversion
+  echo "Pinned .scmversion=${scm_suffix} (suppresses git dirty suffix)"
+fi
+
 make O="${OUT_DIR}" ARCH="${ARCH}" LLVM=1 LLVM_IAS=1 CC="${CC}" olddefconfig 2>&1 | tee -a "${RELEASE_DIR}/build.log"
 
 if [[ "${MANAGER}" != "none" ]] && ! grep -q '^CONFIG_KSU=y$' "${OUT_DIR}/.config"; then
