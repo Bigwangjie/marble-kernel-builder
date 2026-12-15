@@ -35,7 +35,9 @@
    "dir": "patches/kernel-sources/lineageos/droidspaces",
    "match_refs": [
     "lineage-23.2",
-    "490755fcc6ccddb2fe73e66d3d76af0eda226372"
+    "490755fcc6ccddb2fe73e66d3d76af0eda226372",
+    "lineage-24.0",
+    "eff4b40407a1b6f1b1ab84554cbb540bcb495175"
    ],
    "requires_env": "ENABLE_DROIDSPACES",
    "notes": "Droidspaces GKI kABI padding (verbatim from ravindu644/Droidspaces-OSS v7.2.0); context checked against LineageOS lineage-23.2@490755f",
